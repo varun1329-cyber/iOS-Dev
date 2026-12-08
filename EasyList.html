@@ -26,12 +26,12 @@ WHAT VISITORS SEE
     1. Sticky header
        - EasyList app icon that follows light/dark appearance.
        - App name and "iOS App Showcase" subtitle.
-       - Home link that scrolls to the top of this document.
+       - Home link that returns to the EasyList card on index.html.
 
     2. Hero section
-       - "One Focused List – Zero Clutter" headline.
-       - Original app description.
-       - On-device storage and no-account highlights.
+       - "One focused checklist, zero clutter" headline (the app's own line).
+       - App description written from the 4.0 documentation.
+       - Storage, privacy, and release highlights.
        - App demonstration video inside an iPhone-style frame.
 
     3. App Store download area
@@ -40,10 +40,13 @@ WHAT VISITORS SEE
        - Supplied App Store destination without requesting a new tab.
 
     4. Core Features
-       - Smart Item Entry: checklist and add icon.
-       - Use Your Voice: microphone icon.
-       - Live Progress Tracking: bar-chart icon.
-       - Easy Clean Up: broom icon.
+       The six capabilities the app itself names, in the app's own order:
+       - Smart item entry: checklist and add icon.
+       - Hands-free voice: microphone icon.
+       - Live progress: bar-chart icon.
+       - Priority items: calendar with a check icon.
+       - Lock screen reminders: bell icon.
+       - Easy clean up: broom icon.
 
     5. Built With
        - Original technology tags.
@@ -127,19 +130,30 @@ HTML / ACCESSIBILITY APPROACH
     No caption file is referenced because none was supplied.
 
 CONTENT PRESERVATION
-    The supplied app descriptions, feature descriptions, technology values,
-    and privacy-policy paragraphs are retained.
+    Every claim on this page is written from the EasyList repository
+    documentation for app version 4.0 (build 7, December 8, 2026):
+    README.md and Project Documentation.md in the iOS-Dev project.
+    Where the two disagree, the project documentation wins.
 
-    In particular, the following supplied values are intentionally unchanged:
+    Verified values:
 
     App Store URL:
-        https://apple.co/4sMzuw9
+        https://apple.co/4sMzuw9  (EasyListManager, id6801606802)
 
     Local storage description:
-        Sandboxed VocaListData.json file
+        Sandboxed EasyListData.json file in the app's Documents directory
 
-    Confirm these values against the EasyList app before publishing.
-    The filename is not silently renamed to EasyListData.json.
+    Deployment target:
+        iOS 26.0+
+
+    Feature names:
+        The six capabilities the app uses on its welcome screen, first-launch
+        overview, About sheet, and Helpful Tips — Smart item entry,
+        Hands-free voice, Live progress, Priority items, Lock screen
+        reminders, Easy clean up.
+
+    Recheck this page whenever the app's feature set, deployment target,
+    storage filename, or privacy policy changes.
 
 PRIVACY MAINTENANCE
     - Privacy wording is retained from the supplied document.
@@ -179,7 +193,7 @@ PRE-PUBLISH CHECKS
     <!-- Original page description retained. -->
     <meta
         name="description"
-        content="EasyList: a fast, minimal single-list manager for iOS built with SwiftUI and on-device storage."
+        content="EasyList: a fast, focused single-list manager for iPhone, built with SwiftUI. Hands-free voice entry, lock-screen priority reminders, and everything in one file on your device."
     >
     <meta name="author" content="Varun Patel">
 
@@ -461,7 +475,7 @@ PRE-PUBLISH CHECKS
         }
 
         h1 {
-            max-inline-size: 16ch;
+            max-inline-size: 22ch;
             font-size: clamp(2rem, 4vw, 2.875rem);
             line-height: 1.12;
             letter-spacing: -0.045em;
@@ -687,6 +701,16 @@ PRE-PUBLISH CHECKS
             --feature-icon-bg: rgba(184, 91, 0, 0.1);
         }
 
+        .feature-icon--priority {
+            --feature-icon-color: #0f7a86;
+            --feature-icon-bg: rgba(15, 122, 134, 0.1);
+        }
+
+        .feature-icon--reminders {
+            --feature-icon-color: #b8332f;
+            --feature-icon-bg: rgba(184, 51, 47, 0.1);
+        }
+
         /* Brighter icon colors for dark cards. */
         @media (prefers-color-scheme: dark) {
             .feature-icon--entry {
@@ -707,6 +731,16 @@ PRE-PUBLISH CHECKS
             .feature-icon--cleanup {
                 --feature-icon-color: #ffbb70;
                 --feature-icon-bg: rgba(255, 187, 112, 0.14);
+            }
+
+            .feature-icon--priority {
+                --feature-icon-color: #6fd8e4;
+                --feature-icon-bg: rgba(111, 216, 228, 0.14);
+            }
+
+            .feature-icon--reminders {
+                --feature-icon-color: #ff9490;
+                --feature-icon-bg: rgba(255, 148, 144, 0.14);
             }
         }
 
@@ -1095,26 +1129,29 @@ PRE-PUBLISH CHECKS
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-copy">
                 <h1 id="hero-title">
-                    One Focused List &ndash; Zero Clutter
+                    One focused checklist,<br>
+                    zero clutter
                 </h1>
 
                 <p class="hero-description">
-                    A streamlined, zero-friction task and shopping list
-                    manager built for fast entry, voice input, and complete
-                    local privacy.
+                    A fast, private single-list manager for iPhone. Type an
+                    item and it is capitalized, sorted, and checked for
+                    duplicates &mdash; or add several hands-free by voice,
+                    give priorities a date with lock-screen reminders, and
+                    watch completed / total update as you shop.
                 </p>
 
                 <ul class="highlights">
                     <li>
                         <span class="dot" aria-hidden="true"></span>
-                        100% On-Device Storage
+                        Everything in one file on your iPhone
                     </li>
                     <li>
                         <span
                             class="dot dot-orange"
                             aria-hidden="true"
                         ></span>
-                        No Account Required
+                        No account, no server, no tracking
                     </li>
                 </ul>
             </div>
@@ -1208,7 +1245,7 @@ PRE-PUBLISH CHECKS
             </div>
 
             <div class="card">
-                <!-- Smart Item Entry: checklist with an add symbol. -->
+                <!-- Smart item entry: checklist with an add symbol. -->
                 <article class="feature">
                     <div
                         class="feature-icon feature-icon--entry"
@@ -1227,16 +1264,20 @@ PRE-PUBLISH CHECKS
                     </div>
 
                     <div class="feature-content">
-                        <h3>Smart Item Entry</h3>
+                        <h3>Smart item entry</h3>
                         <p>
-                            Type and press return to add items. The app
-                            smartly auto-capitalizes, sorts alphabetically,
-                            and keeps your list clean and focused.
+                            Type an item and press return. Names are trimmed,
+                            capitalized, sorted alphabetically, and checked
+                            against duplicates &mdash; including simple plurals
+                            such as &ldquo;boxes&rdquo; and &ldquo;box&rdquo;
+                            &mdash; before anything is saved. Names are capped
+                            at 80 characters, so one long dictation cannot
+                            take over the screen.
                         </p>
                     </div>
                 </article>
 
-                <!-- Use Your Voice: microphone. -->
+                <!-- Hands-free voice: microphone. -->
                 <article class="feature">
                     <div
                         class="feature-icon feature-icon--voice"
@@ -1257,15 +1298,20 @@ PRE-PUBLISH CHECKS
                     </div>
 
                     <div class="feature-content">
-                        <h3>Use Your Voice [Hands-Free]</h3>
+                        <h3>Hands-free voice</h3>
                         <p>
-                            Use the microphone to add items hands-free
-                            using integrated Apple speech recognition.
+                            Tap the microphone and add items as you speak
+                            them. Pause after each one, or finish by saying
+                            &ldquo;done&rdquo;, &ldquo;stop&rdquo;,
+                            &ldquo;that&rsquo;s all&rdquo;, or any of nine stop
+                            phrases. Voice-added rows carry a mic badge, and
+                            recognition stops on its own when you leave the
+                            app. Powered by Apple&rsquo;s Speech framework.
                         </p>
                     </div>
                 </article>
 
-                <!-- Live Progress Tracking: ascending bar chart. -->
+                <!-- Live progress: ascending bar chart. -->
                 <article class="feature">
                     <div
                         class="feature-icon feature-icon--progress"
@@ -1297,16 +1343,80 @@ PRE-PUBLISH CHECKS
                     </div>
 
                     <div class="feature-content">
-                        <h3>Live Progress Tracking</h3>
+                        <h3>Live progress</h3>
                         <p>
-                            Tap any item to toggle its completed status,
-                            and watch the progress bar update in real time
-                            as you go.
+                            The title shows completed / total above a progress
+                            bar matched to its width, and both update as you
+                            shop. Items are checked off with the circular
+                            button only &mdash; tapping the row text does
+                            nothing, so scrolling never completes an item by
+                            accident. Each completed row keeps its own
+                            timestamp.
                         </p>
                     </div>
                 </article>
 
-                <!-- Easy Clean Up: broom. -->
+                <!-- Priority items: calendar with a check mark. -->
+                <article class="feature">
+                    <div
+                        class="feature-icon feature-icon--priority"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="16"
+                                rx="3"
+                            />
+                            <path d="M8 3v4"/>
+                            <path d="M16 3v4"/>
+                            <path d="M3 10h18"/>
+                            <path d="m9 15 2 2 4-4"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-content">
+                        <h3>Priority items</h3>
+                        <p>
+                            Long-press an item to give it a date and an
+                            optional time. Prioritized items move to their own
+                            section at the top, sorted by date, and their
+                            badges refresh every minute: Due tomorrow, Due
+                            today, Due in N min, Due now, and Overdue by
+                            N day(s).
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Lock screen reminders: bell. -->
+                <article class="feature">
+                    <div
+                        class="feature-icon feature-icon--reminders"
+                        aria-hidden="true"
+                    >
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/>
+                            <path d="M10.5 20a2 2 0 0 0 3 0"/>
+                        </svg>
+                    </div>
+
+                    <div class="feature-content">
+                        <h3>Lock screen reminders</h3>
+                        <p>
+                            A priority can reach you even when the app is
+                            closed: at the exact time you chose, or at 9:00 AM
+                            for a date-only item. Completing, un-prioritizing,
+                            or deleting an item cancels its reminder, and one
+                            switch in Settings turns them off. Everything is
+                            scheduled on your device &mdash; no push service,
+                            no server.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Easy clean up: broom. -->
                 <article class="feature">
                     <div
                         class="feature-icon feature-icon--cleanup"
@@ -1323,11 +1433,14 @@ PRE-PUBLISH CHECKS
                     </div>
 
                     <div class="feature-content">
-                        <h3>Easy Clean Up</h3>
+                        <h3>Easy clean up</h3>
                         <p>
-                            Clear completed items or reset the entire
-                            checklist instantly with one-tap confirmation
-                            and zero friction.
+                            Clear All Completed or Clear Everything from the
+                            list menu, each behind a confirmation that names
+                            how many items will go. Clear All Completed is
+                            unavailable when nothing is completed, and every
+                            cleanup ends with a toast so you know exactly what
+                            happened.
                         </p>
                     </div>
                 </article>
@@ -1342,8 +1455,9 @@ PRE-PUBLISH CHECKS
             <div class="section-heading">
                 <h2 id="technology-title">Built With</h2>
                 <p class="section-description">
-                    A native iOS application using Swift, SwiftUI,
-                    and local JSON document persistence.
+                    A native iPhone application using Swift and SwiftUI,
+                    Apple Speech, local notifications, and JSON document
+                    persistence on the device.
                 </p>
             </div>
 
@@ -1352,24 +1466,26 @@ PRE-PUBLISH CHECKS
                     class="technology-tags"
                     aria-label="Technologies used"
                 >
-                    <li>Swift 5.7+</li>
+                    <li>Swift 5</li>
                     <li>SwiftUI</li>
                     <li>Speech</li>
                     <li>AVFoundation</li>
-                    <li>Combine</li>
-                    <li>UIKit</li>
+                    <li>User Notifications</li>
+                    <li>XCTest</li>
                 </ul>
 
                 <!-- Each dt is a label; its dd contains the corresponding value. -->
                 <dl class="technology-details">
                     <div>
                         <dt>Platforms</dt>
-                        <dd>iPhone (iOS 16.0+)</dd>
+                        <dd>iPhone (iOS 26.0+)</dd>
                     </div>
 
                     <div>
                         <dt>Architecture</dt>
-                        <dd>MVVM with @MainActor state stores</dd>
+                        <dd>
+                            SwiftUI views over @MainActor observable stores
+                        </dd>
                     </div>
 
                     <div>
@@ -1380,9 +1496,24 @@ PRE-PUBLISH CHECKS
                     </div>
 
                     <div>
+                        <dt>Reminders</dt>
+                        <dd>
+                            Local notifications only &mdash; no push service,
+                            no server
+                        </dd>
+                    </div>
+
+                    <div>
                         <dt>Local Storage</dt>
-                        <!-- Original filename intentionally preserved. -->
-                        <dd>Sandboxed VocaListData.json file</dd>
+                        <dd>Sandboxed EasyListData.json file</dd>
+                    </div>
+
+                    <div>
+                        <dt>Current Release</dt>
+                        <dd>
+                            Version 4.0 (build 7) &mdash;
+                            <time datetime="2026-12-08">December 8, 2026</time>
+                        </dd>
                     </div>
                 </dl>
             </div>
@@ -1395,7 +1526,7 @@ PRE-PUBLISH CHECKS
                 <p class="privacy-context">EasyList Privacy</p>
                 <h2 id="privacy-title">Privacy Policy</h2>
                 <p class="section-description">Learn how EasyList handles your data and protects your privacy.</p>
-                <p class="section-description">Last Updated: <time datetime="2026-11-24">November 24, 2026</time><br>Effective: <time datetime="2026-11-24">November 24, 2026</time></p>
+                <p class="section-description">Last Updated: <time datetime="2026-12-08">December 8, 2026</time><br>Effective: <time datetime="2026-12-08">December 8, 2026</time></p>
                 <div class="privacy-content">
                     <p>In short: EasyList keeps your lists on your device. There are no accounts, no advertising, no tracking, and no analytics. We do not sell or share your personal information. This policy explains what the app stores, how the optional voice feature works, and the choices you have.</p>
                     <section aria-labelledby="privacy-clause-1">
@@ -1409,7 +1540,7 @@ PRE-PUBLISH CHECKS
                             <li>List content: your list name and the names of the items you add.</li>
                             <li>Item details: the date and time each item was added, whether it is marked as purchased, when it was marked as purchased, and any priority date (and optional time) you set.</li>
                             <li>Progress counts: totals of items and completed items, calculated on your device.</li>
-                            <li>App preferences: simple settings such as whether voice input is active and which items were added by voice.</li>
+                            <li>App preferences: simple settings such as whether voice input is active, which items were added by voice, and whether priority reminders are on.</li>
                         </ul>
                         <p>This information stays on your device. We do not receive, access, or store it on any server.</p>
                     </section>
@@ -1451,11 +1582,20 @@ PRE-PUBLISH CHECKS
                         <p>If you choose to share app analytics or crash reports with developers in your iOS settings, Apple may provide us with aggregated, anonymous reports. We cannot identify you from them.</p>
                     </section>
                     <section aria-labelledby="privacy-clause-9">
-                        <h3 id="privacy-clause-9">9. Contacting Us by Email</h3>
-                        <p>The Send Feedback option opens your email app with a message addressed to us. The message is pre-filled with a subject and some technical details (app version, iOS version, and device model) that you can edit or delete before sending. Nothing is sent unless you press send. If you send it, we receive your email address, the technical details, and whatever you write. We use that information only to respond to you and to improve the app, and we do not share it. You can ask us to delete your messages at any time.</p>
+                        <h3 id="privacy-clause-9">9. Priority Reminders</h3>
+                        <p>Priority reminders are delivered as local notifications scheduled on your device. EasyList has no push service and no server, so nothing about a reminder is sent anywhere for it to appear.</p>
+                        <p>Because iOS displays the notification itself, an item name and a list name can appear on your lock screen, in Notification Center, and on a paired Apple Watch. The notification also shows the date and time you chose.</p>
+                        <p>Reminders can be switched off in the app&rsquo;s Settings, which cancels every pending and delivered reminder, or in iOS Settings &gt; Notifications &gt; EasyList. Your priority items and their in-app badges keep working either way.</p>
+                        <p>Delivery is handled by iOS. Focus modes, notification summaries, Low Power Mode, or turning EasyList notifications off can silence or delay a reminder.</p>
                     </section>
                     <section aria-labelledby="privacy-clause-10">
-                        <h3 id="privacy-clause-10">10. Data Retention and Deletion</h3>
+                        <h3 id="privacy-clause-10">10. Sending Feedback</h3>
+                        <p>Send Feedback in Settings opens a form inside EasyList. It asks for an optional name and reply-to address, a topic, and a message, plus optional technical details (app version, iOS version, and device model) that you can leave out. Nothing is sent until you confirm.</p>
+                        <p>Confirming hands the message to the Mail composer inside the app, addressed to us. You still press send there, and you can edit or delete anything first. EasyList keeps no copy of the message. If your iPhone has no Mail account, the form offers to copy the message so you can send it another way.</p>
+                        <p>If you send feedback, we receive your email address, whatever you wrote, and any technical details you included. We use it only to reply and to improve the app, we do not share it, and you can ask us to delete it at any time.</p>
+                    </section>
+                    <section aria-labelledby="privacy-clause-11">
+                        <h3 id="privacy-clause-11">11. Data Retention and Deletion</h3>
                         <p>Your data is kept on your device until you delete it. You can delete it in several ways:</p>
                         <ul>
                             <li>Delete an individual item using the delete icon on its row.</li>
@@ -1465,25 +1605,25 @@ PRE-PUBLISH CHECKS
                         </ul>
                         <p>Deleted data cannot be recovered by us. Copies stored in your own device backups may remain until those backups expire or are deleted.</p>
                     </section>
-                    <section aria-labelledby="privacy-clause-11">
-                        <h3 id="privacy-clause-11">11. Your Privacy Rights</h3>
+                    <section aria-labelledby="privacy-clause-12">
+                        <h3 id="privacy-clause-12">12. Your Privacy Rights</h3>
                         <p>Because your information is stored on your device and not held by us, you can view, correct, export by screen, and delete it directly in the app at any time.</p>
                         <p>Depending on where you live, such as the European Economic Area, the United Kingdom, or California, you may have additional rights over your personal information, including the right to access, correct, delete, or object to its use. We do not sell or share personal information as those terms are defined by privacy laws, and we do not track you across other companies' apps or websites. To make a request about any email you have sent us, contact us using the details below.</p>
                     </section>
-                    <section aria-labelledby="privacy-clause-12">
-                        <h3 id="privacy-clause-12">12. Children's Privacy</h3>
+                    <section aria-labelledby="privacy-clause-13">
+                        <h3 id="privacy-clause-13">13. Children's Privacy</h3>
                         <p>EasyList is not directed to children under 13 (or under the minimum age required in your country), and we do not knowingly collect personal information from children. Because the app does not collect personal information, no child's data is sent to us through it. If you believe a child has sent us personal information by email, please contact us and we will delete it.</p>
                     </section>
-                    <section aria-labelledby="privacy-clause-13">
-                        <h3 id="privacy-clause-13">13. International Use</h3>
+                    <section aria-labelledby="privacy-clause-14">
+                        <h3 id="privacy-clause-14">14. International Use</h3>
                         <p>We do not transfer your list data across borders because we never receive it. If Apple processes speech recognition or backups in other countries, Apple's policies and safeguards apply.</p>
                     </section>
-                    <section aria-labelledby="privacy-clause-14">
-                        <h3 id="privacy-clause-14">14. Changes to This Policy</h3>
+                    <section aria-labelledby="privacy-clause-15">
+                        <h3 id="privacy-clause-15">15. Changes to This Policy</h3>
                         <p>We may update this Privacy Policy from time to time, for example if the app adds new features. When we do, we will change the 'Last Updated' date above, and for material changes we will make the update visible in the app or its release notes. Continued use of EasyList after an update means you accept the revised policy.</p>
                     </section>
-                    <section aria-labelledby="privacy-clause-15">
-                        <h3 id="privacy-clause-15">15. Contact Us</h3>
+                    <section aria-labelledby="privacy-clause-16">
+                        <h3 id="privacy-clause-16">16. Contact Us</h3>
                         <p>If you have questions about this Privacy Policy or your data, email us at varun1329@icloud.com.</p>
                     </section>
                 </div>
