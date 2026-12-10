@@ -12,9 +12,9 @@ DESIGN  : Apple-inspired minimalism. Fluid, mobile-first layout that adapts from
 
 WHAT THIS FILE IS
   The landing page of the portfolio. It introduces Varun, lists the tools he
-  learns and builds with, and showcases three apps (EasyList, TripMate,
-  VocaList) in a swipeable carousel. Each project card links to its own
-  details page (EasyList.html, TripMate.html, VocaList.html).
+  learns and builds with, and showcases four apps (EasyList, TripMate,
+  VocaList, Trips-Manager) in a swipeable carousel. Each project card links to its own
+  details page (EasyList.html, TripMate.html, VocaList.html, Trips-Manager.html).
 
 MAIN CODE STRUCTURE (top to bottom)
   1. <head>        meta tags, title, then ONE <style> block, organised as:
@@ -35,9 +35,9 @@ MAIN CODE STRUCTURE (top to bottom)
 
 PROJECT-RETURN BEHAVIOUR
   Detail pages should link Home with a fragment (index.html#easyListProject,
-  #tripMateProject or #vocaListProject). The page restores that slide, the dot
-  indicator and the vertical scroll position. Clicking a project also stores the
-  fragment in this page's history entry so the browser Back button works too.
+  #tripMateProject, #vocaListProject or #tripsManagerProject). The page restores
+  that slide, the dot indicator and the vertical scroll position. Clicking a project
+  also stores the fragment in this page's history entry so the browser Back button works too.
 ==============================================================================
 -->
 <meta charset="UTF-8">
@@ -222,6 +222,7 @@ a { color: inherit; text-decoration: none; }
 .art-easy { background: linear-gradient(135deg, #e1f1ff, #c8e1ff 55%, #ddd5ff); }
 .art-trip { background: linear-gradient(135deg, #e1f7e9, #bcebdc 55%, #d8f0ff); }
 .art-voca { background: linear-gradient(135deg, #e6e1ff, #d3d0ff 55%, #cfe6ff); }
+.art-trips { background: linear-gradient(135deg, #fff5cf, #f9d9e3 50%, #cfe8f8 78%, #d7f0df); }
 .art-caption { position: absolute; left: 1.25rem; right: 1rem; bottom: 1rem; font-size: .625rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 /* Large icon shown in full (no crop, no zoom, no circle behind it) with 22% rounded corners. */
 .app-icon { width: clamp(150px, 34vw, 190px); display: block; transition: transform .3s; }
@@ -449,7 +450,7 @@ blockquote { margin: 2rem 0 0; padding: 1.25rem; border-radius: 16px; background
         <div id="projectCarousel" class="carousel" tabindex="0" aria-label="Scrollable projects" aria-describedby="projectScrollHint">
 
           <!-- Slide 1: EasyList. <picture> swaps light/dark icon automatically. -->
-          <article id="easyListProject" role="group" aria-roledescription="slide" aria-label="1 of 3: EasyList">
+          <article id="easyListProject" role="group" aria-roledescription="slide" aria-label="1 of 4: EasyList">
             <div class="project"><a href="EasyList.html" aria-label="View EasyList details page">
               <div class="art art-easy" aria-hidden="true">
                 <div class="app-icon"><picture>
@@ -459,7 +460,7 @@ blockquote { margin: 2rem 0 0; padding: 1.25rem; border-radius: 16px; background
                 <span class="art-caption" style="color:#536b83">One focused list - Zero clutter</span>
               </div>
               <div class="project-body">
-                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>01 / 03</span></div>
+                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>01 / 04</span></div>
                 <h3>EasyList <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></h3>
                 <p class="project-desc">Create list with quick/smart hands-free voice inputs, duplicate prevention, progress tracking and one tap cleanup actions.</p>
                 <ul class="tags" aria-label="EasyList technologies and category"><li>iOS</li><li>SwiftUI</li><li>Productivity</li></ul>
@@ -469,14 +470,14 @@ blockquote { margin: 2rem 0 0; padding: 1.25rem; border-radius: 16px; background
           </article>
 
           <!-- Slide 2: TripMate (same icon in both themes). -->
-          <article id="tripMateProject" role="group" aria-roledescription="slide" aria-label="2 of 3: TripMate">
+          <article id="tripMateProject" role="group" aria-roledescription="slide" aria-label="2 of 4: TripMate">
             <div class="project"><a href="TripMate.html" aria-label="View TripMate details page">
               <div class="art art-trip" aria-hidden="true">
-                <div class="app-icon"><img src="./TripMateIcon.png" alt="TripMate Icon"></div>
+                <div class="app-icon"><img src="./TripMateIcon.png" alt="TripMate Icon" onerror="this.onerror=null; this.src='https://placehold.co/190x190/1f7a70/ffffff?text=TM';"></div>
                 <span class="art-caption" style="color:#506f6e">Your expense mate for the trips</span>
               </div>
               <div class="project-body">
-                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>02 / 03</span></div>
+                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>02 / 04</span></div>
                 <h3>TripMate <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></h3>
                 <p class="project-desc">Every Trip needs a Smart &quot;Expense&quot; Mate. Plan trips and track expenses across multiple currencies. It converts expenses to your home currency for clear budgeting and insights.</p>
                 <ul class="tags" aria-label="TripMate technologies and category"><li>iOS</li><li>SwiftUI</li><li>Travel</li></ul>
@@ -486,7 +487,7 @@ blockquote { margin: 2rem 0 0; padding: 1.25rem; border-radius: 16px; background
           </article>
 
           <!-- Slide 3: VocaList. -->
-          <article id="vocaListProject" role="group" aria-roledescription="slide" aria-label="3 of 3: VocaList">
+          <article id="vocaListProject" role="group" aria-roledescription="slide" aria-label="3 of 4: VocaList">
             <div class="project"><a href="VocaList.html" aria-label="View VocaList details page">
               <div class="art art-voca" aria-hidden="true">
                 <div class="app-icon"><picture>
@@ -496,7 +497,7 @@ blockquote { margin: 2rem 0 0; padding: 1.25rem; border-radius: 16px; background
                 <span class="art-caption" style="color:#5f5b8a">Speak your list - Share it with iCloud</span>
               </div>
               <div class="project-body">
-                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>03 / 03</span></div>
+                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>03 / 04</span></div>
                 <h3>VocaList <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></h3>
                 <p class="project-desc">A fast, private list manager for iPhone and iPad with continuous voice entry, smart duplicate protection, and iCloud sharing.</p>
                 <ul class="tags" aria-label="VocaList technologies and category"><li>iOS</li><li>SwiftUI</li><li>CloudKit</li><li>Productivity</li></ul>
@@ -504,16 +505,34 @@ blockquote { margin: 2rem 0 0; padding: 1.25rem; border-radius: 16px; background
               </div>
             </a></div>
           </article>
+
+          <!-- Slide 4: Trips-Manager. -->
+          <article id="tripsManagerProject" role="group" aria-roledescription="slide" aria-label="4 of 4: Trips-Manager">
+            <div class="project"><a href="Trips-Manager.html" aria-label="View Trips-Manager details page">
+              <div class="art art-trips" aria-hidden="true">
+                <div class="app-icon"><img src="./Trips-ManagerIcon.webp" alt="Trips-Manager Icon" width="1024" height="1024"></div>
+                <span class="art-caption" style="color:#5c6470">Every trip - every currency</span>
+              </div>
+              <div class="project-body">
+                <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>04 / 04</span></div>
+                <h3>Trips-Manager <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></h3>
+                <p class="project-desc">A private, local-first travel planner and multi-currency expense tracker. Plan trips, stop date conflicts, keep a grace-day record and export PDF reports.</p>
+                <ul class="tags" aria-label="Trips-Manager technologies and category"><li>iOS</li><li>SwiftUI</li><li>Travel</li><li>Finance</li></ul>
+                <p class="project-foot"><span>Private by design</span><span>Explore App &rarr;</span></p>
+              </div>
+            </a></div>
+          </article>
         </div>
 
         <!-- Dots are navigation controls (not links). -->
         <div class="dots" role="group" aria-label="Choose a project">
-          <button type="button" class="dot" data-project-index="0" aria-label="Show EasyList, project 1 of 3" aria-controls="projectCarousel" aria-current="true"><span aria-hidden="true"></span></button>
-          <button type="button" class="dot" data-project-index="1" aria-label="Show TripMate, project 2 of 3" aria-controls="projectCarousel"><span aria-hidden="true"></span></button>
-          <button type="button" class="dot" data-project-index="2" aria-label="Show VocaList, project 3 of 3" aria-controls="projectCarousel"><span aria-hidden="true"></span></button>
+          <button type="button" class="dot" data-project-index="0" aria-label="Show EasyList, project 1 of 4" aria-controls="projectCarousel" aria-current="true"><span aria-hidden="true"></span></button>
+          <button type="button" class="dot" data-project-index="1" aria-label="Show TripMate, project 2 of 4" aria-controls="projectCarousel"><span aria-hidden="true"></span></button>
+          <button type="button" class="dot" data-project-index="2" aria-label="Show VocaList, project 3 of 4" aria-controls="projectCarousel"><span aria-hidden="true"></span></button>
+          <button type="button" class="dot" data-project-index="3" aria-label="Show Trips-Manager, project 4 of 4" aria-controls="projectCarousel"><span aria-hidden="true"></span></button>
         </div>
         <p id="projectScrollHint" class="hint">Swipe or scroll sideways to explore · Click a dot to switch projects</p>
-        <p id="projectPosition" class="sr-only" aria-live="polite" aria-atomic="true">Project 1 of 3: EasyList</p>
+        <p id="projectPosition" class="sr-only" aria-live="polite" aria-atomic="true">Project 1 of 4: EasyList</p>
       </div>
     </div>
   </section>
@@ -696,7 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const slides = Array.from(track.querySelectorAll(':scope > article'));
   const dots = Array.from(document.querySelectorAll('[data-project-index]'));
   const positionText = $('projectPosition');
-  const projectNames = ['EasyList', 'TripMate', 'VocaList'];
+  const projectNames = ['EasyList', 'TripMate', 'VocaList', 'Trips-Manager'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Map a URL fragment (#tripMateProject) to a slide index; -1 if none matches.
